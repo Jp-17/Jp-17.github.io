@@ -1,6 +1,6 @@
-# about me
+# ABOUT ME
 
-I'm Peng Jiang, a PhD student in the Neural Coding Lab at Tsinghua University.
+I'm Peng Jiang, a PhD student in the [Neural Coding Lab](https://jiaxx.github.io/) at Tsinghua University.
 
 My current research focuses on neural encoding and decoding models, including predicting brain activity to study the dynamics of neural representations and building digital brain models to decode future movements from neural activity. The goal is to understand how information is represented and encoded in the brain, and how neural activity can be decoded to infer behavior.
 
