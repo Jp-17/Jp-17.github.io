@@ -20,7 +20,7 @@
 \defaultfontfeatures{Ligatures=TeX}
 \setmainfont[
   BoldFont={Songti SC Bold},
-  ItalicFont={Kaiti SC}
+  ItalicFont={Songti SC}, ItalicFeatures={FakeSlant=0.15}
 ]{Songti SC}
 \setsansfont{PingFang SC}
 \newfontfamily\latinfont{Times New Roman}
@@ -35,28 +35,23 @@
 \emergencystretch=2em
 
 \newcommand{\cvsection}[1]{%
-  \par\vspace{0.75em}
-  \noindent{\large\bfseries #1}\par\vspace{0.15em}\hrule\vspace{0.35em}
+  \par\addvspace{0.75em}\noindent{\large\bfseries #1}\par
+  \vspace{0.45em}\hrule\vspace{0.45em}\nointerlineskip
 }
 
-\newcommand{\cvitem}[2]{%
-  \par\vspace{0.5em}
-  \noindent
-  \begin{tabularx}{\linewidth}{@{}X r@{}}%
-    \textbf{#2} & \textbf{#1}\\%
-  \end{tabularx}%
-  \par\vspace{0.1em}
+\newcommand{\datedrow}[2]{%
+  \noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r@{}}
+    #2 & \textbf{#1}
+  \end{tabularx}\par
 }
-
-\newcommand{\cvsubitem}[1]{\par\vspace{0.02em}\noindent{\itshape #1}\\[-0.95em]}
+\newcommand{\cvitem}[2]{\par\addvspace{0.45em}\datedrow{#1}{\textbf{#2}}}
+\newcommand{\cvsubitem}[1]{\noindent\textit{#1}\par}
 \newenvironment{cvitemize}{%
-  \begin{itemize}%
-  \setlength{\leftmargin}{1.6em}%
-  \setlength{\itemsep}{0pt}%
-  \setlength{\topsep}{-0.15em}%
-  \setlength{\parsep}{0pt}%
-  \setlength{\parskip}{0pt}%
-}{\end{itemize}\vspace{-0.25em}}
+  \begin{list}{\textbullet}{%
+    \setlength{\leftmargin}{1.5em}\setlength{\labelsep}{0.55em}%
+    \setlength{\topsep}{0.12em}\setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{0pt}\setlength{\itemsep}{0pt}}%
+}{\end{list}}
 
 \newcommand{\cvphoto}{jp-1-revised.png}
 
@@ -78,39 +73,35 @@
 \vspace*{-6.0em}
 
 \cvsection{教育背景}
-\begingroup
-\renewcommand{\cvitem}[2]{%
-  \par\vspace{0.35em}
-  \noindent
-  \begin{tabularx}{\linewidth}{@{}X r@{}}%
-    #2 & \textbf{#1}\\%
-  \end{tabularx}%
-  \par\vspace{0.15em}
-}
-\cvitem{2017.08--2021.06}{清华大学\quad 生命科学学院\quad 学士学位}
-\cvitem{2018.08--2021.06}{清华大学\quad 计算机科学与技术系\quad 本科辅修}
-\cvitem{2021.08--现在}{清华大学\quad 生命科学学院\quad 计算神经科学博士生\quad 导师：贾晓轩}
-\endgroup
+\datedrow{2017.08--2021.06}{清华大学\quad 生命科学学院\quad 学士学位}
+\datedrow{2018.08--2021.06}{清华大学\quad 计算机科学与技术系\quad 本科辅修}
+\datedrow{2021.08--现在}{清华大学\quad 生命科学学院\quad 计算神经科学博士生\quad 导师：贾晓轩}
 
 \cvsection{研究方向}
-\noindent\textbf{关键词：}Neural Foundation Model，Neural Encoding \& Decoding，World Model，Neural Representation \\[0.25em]
-\noindent\textbf{当前研究：}聚焦 neural foundation model，探索如何构建神经预训练模型进行神经编码与解码的方向研究。
+\par\addvspace{0.45em}\noindent\strut\textbf{关键词：}Neural Foundation Model，Neural Encoding \& Decoding，World Model，Neural Representation \\[0.25em]
+\noindent\textbf{当前研究：}研究神经编码与解码模型，通过预测脑活动分析神经表征的动态变化，并构建数字脑模型，从神经活动中解码未来的运动。
 
 \cvsection{学术经历}
 \cvitem{2022--2024}{多任务学习的神经表征分析研究}
-\cvsubitem{清华大学\quad 生命科学学院\quad 贾晓轩实验室}
+\cvsubitem{清华大学\quad 生命科学学院\quad \href{https://jiaxx.github.io/}{贾晓轩实验室}}
 \begin{cvitemize}
-  \item 借助 PCA/CCA 等表征降维方式，对不同视觉脑区神经活动在低维空间进行可视化，分析小鼠视觉编码的神经动力学特征与脑区间信息传递方式；
-  \item 构建 RNN 模型模拟不同脑区完成多种认知任务，并通过 fixed point analysis 来研究网络本身的动力学表征及其完成任务的机制；
-  \item 微调训练大语言模型进行多种认知任务的持续学习，通过分析大模型本身的权重和神经元激活特征的稀疏分解，来研究任务的关系是否会呈现出组合泛化的表征形式。
+  \item 利用 PCA 和 CCA 分析小鼠视觉脑区的神经群体活动，比较不同脑区的表征动态。
+  \item 构建多脑区循环神经网络，通过不动点分析研究多种认知任务的动力学机制。
+  \item 微调大语言模型使其持续学习多种认知任务，分析任务表征的组合泛化。
 \end{cvitemize}
 
-\cvitem{2026}{NeuroHorizon: Long-Horizon Forward Prediction of Neural Population Activity via Autoregressive Decoding with Hierarchical Memory}
-\cvsubitem{Peng Jiang, Xiaoxuan Jia\textsuperscript{*} · Submitted to NeurIPS 2026 · Under review}
+\cvitem{2026}{NeuroHorizon: Long-Horizon Forecasting of Neural Population Activity with Hierarchical Memory}
+\cvsubitem{Peng Jiang, Xiaoxuan Jia · NeurIPS 2026 主会录用}
 \begin{cvitemize}
-  \item 开发神经活动预测模型，尽量减少模型在神经活动的长时程前向预测上的 rollout prediction 性能衰减;
-  \item 模型利用 POYO-like spike encoding model 进行高分辨率的神经信息编码， 同时在 decoder 侧结合 tail+segment 的分层记忆机制的减少预测性能在长时程情况下的衰减;
-  \item 在多个数据集上评估模型的长时程多步 rollout 预测神经活动的稳定性，以及模型的 scaling \& generalization 的能力。
+  \item 结合脉冲事件编码与分层记忆，构建自回归模型，预测神经群体的长时程活动。
+  \item 在运动皮层和视觉皮层记录上评估多步预测的稳定性。
+\end{cvitemize}
+
+\cvitem{2026}{ResearchFlow-Eval: Tracing the Execution Gap in End-to-End Multi-Claim Autoresearch}
+\cvsubitem{Peng Jiang, Dongyang Li, Quanying Liu, Xiaoxuan Jia · \href{https://arxiv.org/abs/2610.18088}{arXiv}}
+\begin{cvitemize}
+  \item 构建端到端自动科研评估框架，跟踪相互依赖的研究主张在各研究阶段的完成情况。
+  \item 从已发表论文提炼分阶段评分标准，评估各项主张的完成度及多次尝试中的修订情况。
 \end{cvitemize}
 
 \cvsection{项目经历}

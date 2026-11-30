@@ -28,28 +28,23 @@
 \emergencystretch=2em
 
 \newcommand{\cvsection}[1]{%
-  \par\vspace{0.75em}
-  \noindent{\large\bfseries #1}\par\vspace{0.15em}\hrule\vspace{0.35em}
+  \par\addvspace{0.75em}\noindent{\large\bfseries #1}\par
+  \vspace{0.45em}\hrule\vspace{0.45em}\nointerlineskip
 }
 
-\newcommand{\cvitem}[2]{%
-  \par\vspace{0.5em}
-  \noindent
-  \begin{tabularx}{\linewidth}{@{}X r@{}}%
-    \textbf{#2} & \textbf{#1}\\%
-  \end{tabularx}%
-  \par\vspace{0.1em}
+\newcommand{\datedrow}[2]{%
+  \noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r@{}}
+    #2 & \textbf{#1}
+  \end{tabularx}\par
 }
-
-\newcommand{\cvsubitem}[1]{\par\vspace{0.02em}\noindent{\itshape #1}\\[-0.95em]}
+\newcommand{\cvitem}[2]{\par\addvspace{0.45em}\datedrow{#1}{\textbf{#2}}}
+\newcommand{\cvsubitem}[1]{\noindent\textit{#1}\par}
 \newenvironment{cvitemize}{%
-  \begin{itemize}%
-  \setlength{\leftmargin}{1.6em}%
-  \setlength{\itemsep}{0pt}%
-  \setlength{\topsep}{-0.15em}%
-  \setlength{\parsep}{0pt}%
-  \setlength{\parskip}{0pt}%
-}{\end{itemize}\vspace{-0.25em}}
+  \begin{list}{\textbullet}{%
+    \setlength{\leftmargin}{1.5em}\setlength{\labelsep}{0.55em}%
+    \setlength{\topsep}{0.12em}\setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{0pt}\setlength{\itemsep}{0pt}}%
+}{\end{list}}
 
 \newcommand{\cvphoto}{jp-1-revised.png}
 
@@ -71,39 +66,35 @@
 \vspace*{-6.0em}
 
 \cvsection{Education}
-\begingroup
-\renewcommand{\cvitem}[2]{%
-  \par\vspace{0.35em}
-  \noindent
-  \begin{tabularx}{\linewidth}{@{}X r@{}}%
-    #2 & \textbf{#1}\\%
-  \end{tabularx}%
-  \par\vspace{0.15em}
-}
-\cvitem{2017.08--2021.06}{Tsinghua University\quad School of Life Sciences\quad Bachelor's Degree}
-\cvitem{2018.08--2021.06}{Tsinghua University\quad Department of Computer Science and Technology\quad Undergraduate Minor}
-\cvitem{2021.08--present}{Tsinghua University\quad School of Life Sciences\quad PhD Student in Computational Neuroscience\quad Supervisor: Xiaoxuan Jia}
-\endgroup
+\datedrow{2017.08--2021.06}{Tsinghua University, B.Sc. in Life Sciences}
+\datedrow{2018.08--2021.06}{Tsinghua University, Minor in Computer Science}
+\datedrow{2021.08--present}{Tsinghua University, PhD Student in Computational Neuroscience\newline Supervisor: Xiaoxuan Jia}
 
 \cvsection{Research Interests}
-\noindent\textbf{Keywords:} Neural Foundation Model; Neural Encoding \& Decoding; World Model; Neural Representation.\\[0.25em]
-\noindent\textbf{Current focus:} Neural foundation models, exploring how to build neural pre-trained models for neural encoding and decoding research.
+\par\addvspace{0.45em}\noindent\strut\textbf{Keywords:} Neural Foundation Model; Neural Encoding \& Decoding; World Model; Neural Representation.\\[0.25em]
+\noindent My current research focuses on neural encoding and decoding models, including predicting brain activity to study the dynamics of neural representations and building digital brain models to decode future movements from neural activity.
 
 \cvsection{Academic Experience}
 \cvitem{2022--2024}{Multi-task Neural Representation Research}
-\cvsubitem{Neural Coding Lab\quad Tsinghua University}
+\cvsubitem{\href{https://jiaxx.github.io/}{Neural Coding Lab}\quad Tsinghua University}
 \begin{cvitemize}
   \item Analyzed multi-task neural representations across brain regions using invasive Neuropixels recordings.
   \item Built multi-area RNN models to study hierarchical task representation in flexible cognition.
   \item Studied compositional generalization via continual learning with LoRA fine-tuning of LLMs.
 \end{cvitemize}
 
-\cvitem{2026}{NeuroHorizon: Long-Horizon Forward Prediction of Neural Population Activity via Autoregressive Decoding with Hierarchical Memory}
-\cvsubitem{Peng Jiang, Xiaoxuan Jia\textsuperscript{*} · Submitted to NeurIPS 2026 · Under review}
+\cvitem{2026}{NeuroHorizon: Long-Horizon Forecasting of Neural Population Activity with Hierarchical Memory}
+\cvsubitem{Peng Jiang, Xiaoxuan Jia · Accepted at NeurIPS 2026 (Main Track)}
 \begin{cvitemize}
-  \item Studied long-horizon forward prediction of neural population activity.
-  \item Developed an autoregressive encoder-decoder with spike tokenization and hierarchical memory.
-  \item Evaluated multi-step rollout stability across motor- and visual-cortex datasets.
+  \item Built an autoregressive spike forecasting model with event-level tokens and hierarchical memory.
+  \item Tested long-horizon forecast stability on motor and visual cortex recordings.
+\end{cvitemize}
+
+\cvitem{2026}{ResearchFlow-Eval: Tracing the Execution Gap in End-to-End Multi-Claim Autoresearch}
+\cvsubitem{Peng Jiang, Dongyang Li, Quanying Liu, Xiaoxuan Jia · \href{https://arxiv.org/abs/2610.18088}{arXiv}}
+\begin{cvitemize}
+  \item Developed a framework to evaluate end-to-end autoresearch across research stages and interdependent claims.
+  \item Derived stage-specific rubrics from published papers to assess claim completion and revisions across attempts.
 \end{cvitemize}
 
 \cvsection{Project Experience}
